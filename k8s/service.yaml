@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: sb-node-api
+spec:
+  selector:
+    app: sb-node-api     # send traffic to pods with this label
+  ports:
+    - port: 80           # the port the Service listens on
+      targetPort: 3000   # the port your container listens on

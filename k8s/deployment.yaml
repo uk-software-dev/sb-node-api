@@ -1,0 +1,20 @@
+apiVersion: apps/v1          # which API group this object belongs to
+kind: Deployment             # the type of object
+metadata:
+  name: sb-node-api          # the Deployment's name
+spec:
+  replicas: 2                # keep 5 copies running at all times
+  selector:
+    matchLabels:
+      app: sb-node-api       # manage pods carrying this label
+  template:                  # the blueprint for each pod
+    metadata:
+      labels:
+        app: sb-node-api     # must match the selector above
+    spec:
+      containers:
+        - name: api
+          image: sb-node-api:0.1
+          imagePullPolicy: IfNotPresent   # use the image you loaded, don't download
+          ports:
+            - containerPort: 3000
