@@ -1,0 +1,15 @@
+name: CI                         # name shown in the Actions tab
+
+on:                              # WHEN to run
+  push:
+    branches: [main]             # on every push to main
+
+jobs:                            # WHAT to run
+  build:                         # a job called "build"
+    runs-on: ubuntu-latest       # a fresh Linux VM GitHub provides
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v5      # ready-made action: copies your repo onto the VM
+
+      - name: Build Docker image
+        run: docker build -t sb-node-api .   # same command you ran locally
