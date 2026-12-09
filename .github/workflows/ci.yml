@@ -1,3 +1,9 @@
+name: CI                         # name shown in the Actions tab
+
+on:                              # WHEN to run
+  push:
+    branches: [main]             # on every push to main
+
 jobs:
   build:
     runs-on: ubuntu-latest
