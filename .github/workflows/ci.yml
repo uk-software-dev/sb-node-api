@@ -1,15 +1,23 @@
-name: CI                         # name shown in the Actions tab
-
-on:                              # WHEN to run
-  push:
-    branches: [main]             # on every push to main
-
-jobs:                            # WHAT to run
-  build:                         # a job called "build"
-    runs-on: ubuntu-latest       # a fresh Linux VM GitHub provides
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write              # allow this job to push images to GHCR
     steps:
-      - name: Check out code
-        uses: actions/checkout@v5      # ready-made action: copies your repo onto the VM
+      - uses: actions/checkout@v5
 
-      - name: Build Docker image
-        run: docker build -t sb-node-api .   # same command you ran locally
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}          # your GitHub username
+          password: ${{ secrets.GITHUB_TOKEN }}  # automatic token, no setup needed
+
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository }}:latest
+            ghcr.io/${{ github.repository }}:${{ github.sha }}
